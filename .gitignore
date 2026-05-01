@@ -1,1 +1,7 @@
-venv/\n__pycache__/\n*.pyc\n\nlinux-daemon/config.toml\n\n.DS_Store
+venv/
+__pycache__/
+*.pyc
+
+linux-daemon/config.toml
+
+.DS_Store
