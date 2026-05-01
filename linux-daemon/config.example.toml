@@ -1,0 +1,1 @@
+[Clipto]\n# The secret shared between your Android device and Linux PC.\nshared_secret = "change-me-to-a-secure-string"\nport = 9876\nlog_level = "INFO"

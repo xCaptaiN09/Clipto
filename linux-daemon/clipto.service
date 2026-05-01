@@ -1,0 +1,14 @@
+[Unit]
+Description=Clipto Clipboard Sync Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=%u
+WorkingDirectory=/home/%u/clipto/linux-daemon
+ExecStart=/home/%u/clipto/linux-daemon/venv/bin/python /home/%u/clipto/linux-daemon/clipto.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

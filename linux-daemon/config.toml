@@ -1,0 +1,4 @@
+[Clipto]
+shared_secret = "clipto-secret-123"
+port = 9876
+log_level = "INFO"
