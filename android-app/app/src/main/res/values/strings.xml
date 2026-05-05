@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Clipto</string>
+    <string name="accessibility_description">Monitors clipboard for seamless sync with Linux</string>
+</resources>

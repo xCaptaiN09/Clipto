@@ -5,3 +5,11 @@ __pycache__/
 linux-daemon/config.toml
 
 .DS_Store
+
+# Android
+android-app/.gradle/
+android-app/.idea/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/*.iml
