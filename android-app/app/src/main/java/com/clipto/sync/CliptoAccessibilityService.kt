@@ -5,11 +5,14 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
-import java.security.MessageDigest
 
 class CliptoAccessibilityService : AccessibilityService() {
     private var clipboardManager: ClipboardManager? = null
-    private var lastClipHash = ""
+
+    companion object {
+        // Make this public so CliptoSyncService can update it when receiving from PC
+        var lastClipHash = ""
+    }
 
     override fun onServiceConnected() {
         super.onServiceConnected()
@@ -22,8 +25,10 @@ class CliptoAccessibilityService : AccessibilityService() {
             try {
                 val clip = clipboardManager?.primaryClip?.getItemAt(0)?.text?.toString() ?: return@addPrimaryClipChangedListener
                 val hash = clip.sha256()
+
                 if (hash != lastClipHash) {
                     lastClipHash = hash
+                    Log.d("CliptoAccessibility", "Clipboard changed, sending to Linux")
                     CliptoSyncService.sendToLinux(clip)
                 }
             } catch (e: Exception) {
@@ -34,10 +39,4 @@ class CliptoAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
     override fun onInterrupt() {}
-
-    private fun String.sha256(): String {
-        val md = MessageDigest.getInstance("SHA-256")
-        val digest = md.digest(this.toByteArray(Charsets.UTF_8))
-        return digest.joinToString("") { "%02x".format(it) }
-    }
 }

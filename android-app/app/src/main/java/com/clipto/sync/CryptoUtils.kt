@@ -37,3 +37,8 @@ object CryptoUtils {
         return String(decrypted, Charsets.UTF_8)
     }
 }
+fun String.sha256(): String {
+    val md = java.security.MessageDigest.getInstance("SHA-256")
+    val digest = md.digest(this.toByteArray(Charsets.UTF_8))
+    return digest.joinToString("") { "%02x".format(it) }
+}

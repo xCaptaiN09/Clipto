@@ -90,11 +90,15 @@ class CliptoSyncService : Service() {
             override fun onMessage(webSocket: WebSocket, text: String) {
                 try {
                     val decrypted = CryptoUtils.decrypt(text, "clipto-secret-123")
-                    android.os.Handler(Looper.getMainLooper()).post {
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
                         try {
                             val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
                             val clip = ClipData.newPlainText("text", decrypted)
                             clipboard.setPrimaryClip(clip)
+
+                            // CRITICAL FIX: Update the hash so Accessibility doesn't echo it back!
+                            CliptoAccessibilityService.lastClipHash = decrypted.sha256()
+
                         } catch (e: Exception) {
                             Log.e(TAG, "Clipboard write failed: ${e.message}")
                         }
